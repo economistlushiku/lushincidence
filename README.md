@@ -35,4 +35,4 @@ The shares are causal only if the cost change is outside the control of the unit
 
 ## Cite
 
-Lushiku, E. C. 2026. lushincidence: Stata command for the Lushiku Shock Incidence Model. Version 1.0.0. https://github.com/economistlushiku/lushincidence
+Lushiku, E. C. 2026. lushincidence: Stata command for the Lushiku Shock Incidence Model. Version 1.0.1. https://github.com/economistlushiku/lushincidence

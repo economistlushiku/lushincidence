@@ -1,4 +1,4 @@
-*! lushincidence 1.0.0  25dec2026  Eliya C. Lushiku
+*! lushincidence 1.0.1  25dec2026  Eliya C. Lushiku
 *! Lushiku Shock Incidence Model: who pays for an imported cost shock
 program define lushincidence, eclass sortpreserve
     version 17
@@ -88,7 +88,7 @@ program define lushincidence, eclass sortpreserve
         local Z
     }
     else {
-        * cumulative (long) differences over lags() months, instrumented
+        * cumulative (long) differences over lags() periods, instrumented
         foreach v of local all {
             tempvar y`++k'
             quietly gen double `y`k'' = F`lags'.`v' - L.`v'
@@ -190,7 +190,7 @@ program define _lushinc_show
     di
     di as txt "Lushiku Shock Incidence Model" _col(49) "Observations" _col(67) "= " as res %9.0fc e(N)
     di as txt "Shock: " as res abbrev("`e(shock)'",20) as txt "  (`e(type)')" _col(49) "Panel units" _col(67) "= " as res %9.0fc e(N_g)
-    di as txt "Months after the shock: " as res e(lags) _col(49) as txt "Time periods" _col(67) "= " as res %9.0fc e(N_t)
+    di as txt "Periods after the shock: " as res e(lags) _col(49) as txt "Time periods" _col(67) "= " as res %9.0fc e(N_t)
     if "`e(type)'" == "instrumented" {
         di as txt "Instrument: " as res abbrev("`e(instrument)'",20) _col(49) as txt "First-stage F" _col(67) "= " as res %9.1f e(F_first)
     }
@@ -215,7 +215,7 @@ program define _lushinc_show
     di as txt "Standard errors allow for any correlation across units in a period and for serial correlation (`e(hac)' lags)."
     if "`path'" != "" & "`e(type)'" != "instrumented" {
         di
-        di as txt "Cumulated shares by month after the shock"
+        di as txt "Cumulated shares by period after the shock"
         matrix list e(path), noheader format(%8.3f)
     }
 end
