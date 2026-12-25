@@ -1,0 +1,3 @@
+v 3
+d Eliya C. Lushiku, Institute of Finance Management (IFM), Dar es Salaam
+p lushincidence Lushiku Shock Incidence Model
